@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>VEN PAL MUSIC</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body {
+  background: #101020;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+  padding: 20px;
+}
+h1 { color: #c45aff; }
+.box {
+  background: #24243a;
+  padding: 20px;
+  border-radius: 15px;
+  margin: 15px 0;
+}
+button {
+  background: #a83be8;
+  color: white;
+  border: 0;
+  padding: 12px 20px;
+  border-radius: 10px;
+}
+</style>
+</head>
+<body>
+
+<h1>🎵 VEN PAL MUSIC</h1>
+<p>Listen to music. Upload your music. Share your talent.</p>
+
+<div class="box">
+<h2>🎧 Music Player</h2>
+<input type="file" id="song" accept="audio/*">
+<br><br>
+<audio id="player" controls></audio>
+</div>
+
+<div class="box">
+<h2>🎤 Artist Upload</h2>
+<input type="text" id="artist" placeholder="Artist name">
+<br><br>
+<input type="text" id="title" placeholder="Song title">
+<br><br>
+<input type="file" id="upload" accept="audio/*">
+<br><br>
+<button onclick="uploadSong()">Upload Song</button>
+<p id="message"></p>
+</div>
+
+<script>
+document.getElementById("song").onchange = function() {
+  document.getElementById("player").src =
+  URL.createObjectURL(this.files[0]);
+};
+
+function uploadSong() {
+  let artist = document.getElementById("artist").value;
+  let title = document.getElementById("title").value;
+  let file = document.getElementById("upload").files[0];
+
+  if (!artist || !title || !file) {
+    alert("Please fill in all details");
+    return;
+  }
+
+  document.getElementById("message").innerText =
+  "Song selected successfully! Backend upload will be added next.";
+}
+</script>
+
+</body>
+</html>
